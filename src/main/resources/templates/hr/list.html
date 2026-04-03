@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>전체 정보 조회</title>
+</head>
+<body>
+    <h1>전체 사원 정보 조회</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>사원 아이디</th>
+                <th>이름</th>
+                <th>이메일</th>
+                <th>전화번호</th>
+                <th>입사일</th>
+                <th>직무 아이디</th>
+                <th>급여</th>
+                <th>보너스</th>
+                <th>관리자 아이디</th>
+                <th>부서 아이디</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emp : ${empList}">
+                <td th:text="${emp.employeeId}">사원 아이디</td>
+                <td th:text="|${emp.firstName} ${emp.lastName}|">이름</td>
+                <td th:text="${emp.email}">이메일</td>
+                <td th:text="${emp.phoneNumber}">전화번호</td>
+                <td th:text="${emp.hireDate}">입사일</td>
+                <td th:text="${emp.jobId}">직무 아이디</td>
+                <td th:text="${emp.salary}">급여</td>
+                <td th:text="${emp.commissionPct}">보너스</td>
+                <td th:text="${emp.managerId}">관리자 아이디</td>
+                <td th:text="${emp.departmentId}">부서 아이디</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
